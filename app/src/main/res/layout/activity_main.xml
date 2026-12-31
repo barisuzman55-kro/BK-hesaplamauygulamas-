@@ -5,36 +5,130 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:padding="24dp"
     tools:context=".MainActivity">
 
+    <!-- Başlık -->
     <TextView
         android:id="@+id/txtBaslik"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="BodyIndex"
-        android:textColor="#172554"
-        android:textSize="28sp"
+        android:layout_marginTop="24dp"
+        android:text="Vücut Kitle İndeksi"
+        android:textColor="#1E293B"
+        android:textSize="26sp"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="130dp"
-        tools:layout_editor_absoluteY="16dp" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
+    <TextView
+        android:id="@+id/txtAltBaslik"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="İdeal kilonuzu ve sağlık durumunuzu öğrenin"
+        android:textColor="#64748B"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtBaslik" />
+
+    <!-- Yaş Girişi -->
+    <EditText
+        android:id="@+id/edtYas"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="32dp"
+        android:background="@android:drawable/editbox_background_normal"
+        android:ems="10"
+        android:hint="Yaş"
+        android:inputType="number"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColor="#1E293B"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtAltBaslik" />
+
+    <!-- Boy Girişi -->
     <EditText
         android:id="@+id/edtboy"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="16dp"
+        android:background="@android:drawable/editbox_background_normal"
         android:ems="10"
-        android:hint="Boy(cm)"
+        android:hint="Boy (cm) - Örn: 175"
         android:inputType="numberDecimal"
-        tools:layout_editor_absoluteX="56dp"
-        tools:layout_editor_absoluteY="80dp" />
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColor="#1E293B"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/edtYas" />
 
+    <!-- Kilo Girişi -->
     <EditText
         android:id="@+id/edtKilo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="16dp"
+        android:background="@android:drawable/editbox_background_normal"
         android:ems="10"
-        android:hint="Kilo(kg)"
-        android:inputType="text"
-        tools:layout_editor_absoluteX="55dp"
-        tools:layout_editor_absoluteY="144dp" />
+        android:hint="Kilo (kg) - Örn: 70"
+        android:inputType="numberDecimal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColor="#1E293B"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/edtboy" />
+
+    <!-- Hesapla Butonu -->
+    <Button
+        android:id="@+id/btnHesapla"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginTop="28dp"
+        android:text="Hesapla"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/edtKilo" />
+
+    <!-- Sonuç Yazısı -->
+    <TextView
+        android:id="@+id/txtSonuc"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:gravity="center"
+        android:text="Sonuç burada görünecek"
+        android:textColor="#2563EB"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnHesapla" />
+
+    <!-- Durum Yazısı -->
+    <TextView
+        android:id="@+id/txtDurum"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="Değerlendirme bekleniyor"
+        android:textColor="#475569"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtSonuc" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
